@@ -23,7 +23,7 @@ Full CRUD REST APIs
 
 ### 1. Clone the Repository
 
-git clone <your-repo-url>
+git clone https://github.com/shivangidev26/demo-data-engineer.git
 cd demo-data-engineer
 
 ### 2. Create Virtual Environment
