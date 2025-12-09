@@ -1,0 +1,30 @@
+<html>
+  <head>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <h2>Posts Visualization</h2>
+
+    <canvas id="chart"></canvas>
+
+    <script>
+      async function loadData() {
+        let r = await fetch("/api/posts/");
+        let data = await r.json();
+
+        let labels = data.map((p) => p.title.substring(0, 10));
+        let values = data.map((p) => p.id);
+
+        new Chart(document.getElementById("chart"), {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [{ label: "Post IDs", data: values }],
+          },
+        });
+      }
+
+      loadData();
+    </script>
+  </body>
+</html>
